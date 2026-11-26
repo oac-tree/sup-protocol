@@ -73,6 +73,8 @@ TEST_F(ProtocolRPCClientAsyncTest, SuccessWithoutReplyPayload)
     case AsyncCommand::kGetReply:
       return utils::CreateAsyncRPCReply(Success, {}, PayloadEncoding::kNone,
                                         AsyncCommand::kGetReply);
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -108,6 +110,8 @@ TEST_F(ProtocolRPCClientAsyncTest, SuccessWithReplyPayload)
     case AsyncCommand::kGetReply:
       return utils::CreateAsyncRPCReply(Success, kReplyPayload, PayloadEncoding::kNone,
                                         AsyncCommand::kGetReply);
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -145,6 +149,8 @@ TEST_F(ProtocolRPCClientAsyncTest, UnknownEncodingInNewRequest)
     case AsyncCommand::kGetReply:
       return utils::CreateAsyncRPCReply(Success, kReplyPayload, PayloadEncoding::kNone,
                                         AsyncCommand::kGetReply);
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -181,6 +187,8 @@ TEST_F(ProtocolRPCClientAsyncTest, MissingIdInNewRequest)
     case AsyncCommand::kGetReply:
       return utils::CreateAsyncRPCReply(Success, kReplyPayload, PayloadEncoding::kNone,
                                         AsyncCommand::kGetReply);
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -216,6 +224,8 @@ TEST_F(ProtocolRPCClientAsyncTest, ThrowOnNewRequest)
     case AsyncCommand::kGetReply:
       return utils::CreateAsyncRPCReply(Success, kReplyPayload, PayloadEncoding::kBase64,
                                         AsyncCommand::kGetReply);
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -253,6 +263,8 @@ TEST_F(ProtocolRPCClientAsyncTest, UnknownEncodingInPoll)
     case AsyncCommand::kGetReply:
       return utils::CreateAsyncRPCReply(Success, kReplyPayload, PayloadEncoding::kNone,
                                         AsyncCommand::kGetReply);
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -289,6 +301,8 @@ TEST_F(ProtocolRPCClientAsyncTest, MissingReadyStateInPoll)
     case AsyncCommand::kGetReply:
       return utils::CreateAsyncRPCReply(Success, kReplyPayload, PayloadEncoding::kNone,
                                         AsyncCommand::kGetReply);
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -323,6 +337,8 @@ TEST_F(ProtocolRPCClientAsyncTest, PollTimeout)
       return utils::CreateAsyncRPCPollReply(false, PayloadEncoding::kBase64);
     case AsyncCommand::kGetReply:
       throw InvalidOperationException("Reply is never ready");
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -358,6 +374,8 @@ TEST_F(ProtocolRPCClientAsyncTest, ThrowOnPoll)
     case AsyncCommand::kGetReply:
       return utils::CreateAsyncRPCReply(Success, kReplyPayload, PayloadEncoding::kNone,
                                         AsyncCommand::kGetReply);
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -396,6 +414,8 @@ TEST_F(ProtocolRPCClientAsyncTest, UnknownEncodingInGetReply)
       return utils::CreateAsyncRPCPollReply(true, PayloadEncoding::kBase64);
     case AsyncCommand::kGetReply:
       return unknown_encoding_reply;
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -433,6 +453,8 @@ TEST_F(ProtocolRPCClientAsyncTest, NoProtocolResultInGetReply)
       return utils::CreateAsyncRPCPollReply(true, PayloadEncoding::kBase64);
     case AsyncCommand::kGetReply:
       return missing_result_reply;
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -471,6 +493,8 @@ TEST_F(ProtocolRPCClientAsyncTest, InvalidPayloadInGetReply)
       return utils::CreateAsyncRPCPollReply(true, PayloadEncoding::kBase64);
     case AsyncCommand::kGetReply:
       return invalid_payload_reply;
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };
@@ -505,6 +529,8 @@ TEST_F(ProtocolRPCClientAsyncTest, ThrowOnGetReply)
       return utils::CreateAsyncRPCPollReply(true, PayloadEncoding::kBase64);
     case AsyncCommand::kGetReply:
       throw InvalidOperationException("Not supported");
+    case AsyncCommand::kInvalidate:
+      break;
     }
     throw InvalidOperationException("Unknown async command");
   };

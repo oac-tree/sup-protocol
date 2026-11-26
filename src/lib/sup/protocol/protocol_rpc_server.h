@@ -51,7 +51,7 @@ public:
   ProtocolRPCServer(Protocol& protocol, ProtocolRPCServerConfig config);
   ~ProtocolRPCServer() override;
 
-  ProtocolRPCServer(const ProtocolRPCServer&) = default;
+  ProtocolRPCServer(const ProtocolRPCServer&) = delete;
   ProtocolRPCServer(ProtocolRPCServer&&) = delete;
   ProtocolRPCServer& operator=(const ProtocolRPCServer&) = delete;
   ProtocolRPCServer& operator=(ProtocolRPCServer&&) = delete;
